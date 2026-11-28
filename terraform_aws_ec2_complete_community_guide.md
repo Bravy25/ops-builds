@@ -768,28 +768,6 @@ After the destroy operation completes:
 
 ---
 
----
-
-# 📌 Additional Notes for Instructors
-
-- The AMI is discovered dynamically, so Terraform can find a current Amazon Linux 2023 image in the selected region.
-- The sample uses `t3.micro`. Confirm its availability and pricing in your selected region and AWS account.
-- The security group uses a placeholder SSH source IP. Students must replace it with their own public IP in `/32` format.
-- This lab assumes a default VPC is available in the selected region. If the account has no default VPC, create or select a VPC and subnet, then configure the EC2 network settings accordingly.
-- Terraform state can contain sensitive infrastructure details. Do not publish `terraform.tfstate` or `.terraform` contents to a public repository.
-- Never place AWS access keys or private SSH keys in `main.tf`, `.tfvars`, or Git.
-
-For a shared classroom repository, add a `.gitignore` file with at least the following entries:
-
-```gitignore
-.terraform/
-*.tfstate
-*.tfstate.*
-*.tfvars
-*.tfplan
-crash.log
-```
-
 ## 🌟 Final reminder
 
 Always review `terraform plan` before applying changes, protect your AWS credentials and SSH private key, and destroy lab resources when the exercise is complete.
